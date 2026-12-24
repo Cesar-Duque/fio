@@ -24,5 +24,7 @@ assert(pico>2&&pico<=90,'balança');assert(d.every(x=>Math.abs(x)<.05),'volta ao
 assert.match(situacao(2,8),/^Aberto/);assert.match(situacao(0,18),/^Aberto/)
 assert.equal(situacao(3,7),'Abre hoje às 8h');assert.equal(situacao(3,19),'Abre amanhã às 8h')
 assert.equal(situacao(0,19),'Abre terça às 8h');assert.equal(situacao(1,12),'Abre amanhã às 8h')
-for(const [,f] of html.matchAll(/url\((fontes\/[^)]+)\)/g))assert(fs.existsSync(path.join(__dirname,f)),f)
+for(const [,f] of html.matchAll(/(?:url\(|src:'|href=")((?:fontes|img)\/[^)'"]+)/g))assert(fs.existsSync(path.join(__dirname,f)),f)
+const fotos=new Function('return '+html.match(/const FOTOS=(\{[\s\S]*?\n\})/)[1])()
+for(const [n,f] of Object.entries(fotos))assert(fs.existsSync(path.join(__dirname,'img',(f.src??n)+'.webp')),'imagem ausente: '+n)
 console.log('Fio OK')
