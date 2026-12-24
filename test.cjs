@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
+const src=html.match(/\/\* fio:inicio \*\/([\s\S]*?)\/\* fio:fim \*\//)[1]
+const {nivel,xEm,volta,descida,alisar,mola,situacao,PERFIL}=new Function(src+';return{nivel,xEm,volta,descida,alisar,mola,situacao,PERFIL}')()
+
+let antes=0
+for(let t=-50;t<300;t++){const n=nivel(t,0,200);assert(n>=antes&&n>=0&&n<=1);antes=n}
+
+assert.equal(xEm(0,[[0,10],[100,50]]),10);assert.equal(xEm(100,[[0,10],[100,50],[200,90]]),50);assert.equal(xEm(999,[[0,10],[100,50]]),50)
+
+for(const tipo of Object.keys(PERFIL)){
+ const V={tipo,cx:300,ry:200,R:150,H:220},p=volta(V),fim=p.at(-1)
+ const base=V.ry+V.H+.26*V.R*PERFIL[tipo](1)
+ assert(Math.abs(fim.x-V.cx)<1e-6&&Math.abs(fim.y-base)<1e-6,tipo+': a volta termina embaixo, na frente')
+ assert(p.some(o=>o.z<-.9)&&p.some(o=>o.z>.9),tipo+': passa atrás e na frente')
+ const fio=alisar([...p,...descida(base+8,1400,[[base,300],[base+40,300],[1200,900]])])
+ for(let i=1;i<fio.length;i++)assert(Math.hypot(fio[i].x-fio[i-1].x,fio[i].y-fio[i-1].y)<24,`${tipo}: salto no ponto ${i}`)
+}
+
+const d=new Float32Array(80),v=new Float32Array(80);v[40]=30
+let pico=0;for(let i=0;i<900;i++){mola(d,v,0,79);pico=Math.max(pico,...d.map(Math.abs))}
+assert(pico>2&&pico<=90,'balança');assert(d.every(x=>Math.abs(x)<.05),'volta ao repouso')
+
+assert.match(situacao(2,8),/^Aberto/);assert.match(situacao(0,18),/^Aberto/)
+assert.equal(situacao(3,7),'Abre hoje às 8h');assert.equal(situacao(3,19),'Abre amanhã às 8h')
+assert.equal(situacao(0,19),'Abre terça às 8h');assert.equal(situacao(1,12),'Abre amanhã às 8h')
+for(const [,f] of html.matchAll(/url\((fontes\/[^)]+)\)/g))assert(fs.existsSync(path.join(__dirname,f)),f)
+console.log('Fio OK')
