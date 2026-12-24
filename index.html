@@ -3,13 +3,14 @@
 <link rel="canonical" href="https://cesar-duque.github.io/fio/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Fio · Cafeteria"><meta property="og:description" content="Role a página para servir o café."><meta property="og:url" content="https://cesar-duque.github.io/fio/"><meta property="og:image" content="https://cesar-duque.github.io/fio/compartilhar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Siga o fio: café caindo em uma xícara verde e dando a volta nela"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f2a1f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a1f'/%3E%3Cpath d='M16 4C12 12 9 15 9 20a7 7 0 0 0 14 0c0-5-3-8-7-16z' fill='%23c77a3a'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/abre.webp">
 <style>
 @font-face{font-family:Shrikhand;font-display:swap;src:url(fontes/shrikhand.woff2) format('woff2')}
 @font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(fontes/familjen.woff2) format('woff2')}
 *{box-sizing:border-box}
 :root{--garrafa:#0f2a1f;--louca:#d3e2cb;--caramelo:#e2a063;--pad:6vw;--titulo:Shrikhand,"Cooper Black",Georgia,serif}
-html{scroll-behavior:smooth;background:var(--garrafa)}
-body{margin:0;position:relative;isolation:isolate;overflow-x:clip;color:var(--louca);font:400 18px/1.55 "Familjen Grotesk","Segoe UI",sans-serif}
+html{overflow-x:clip;scroll-behavior:smooth;background:var(--garrafa)}
+body{margin:0;position:relative;isolation:isolate;overflow-x:clip;color:var(--louca);font:400 21px/1.5 "Familjen Grotesk","Segoe UI",sans-serif}
 h1,h2,p,dl,dd{margin:0}h1,h2{font-weight:400;font-family:var(--titulo)}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--caramelo);outline-offset:5px}
@@ -23,13 +24,13 @@ section:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--
 .palco{height:min(68svh,42vw);min-height:300px}
 #abre{--fundo:var(--garrafa);min-height:100svh;padding-top:70px}
 #abre h1{font-size:clamp(76px,14vw,250px);line-height:1.13;letter-spacing:-.02em;margin-left:-.03em}
-#abre p{max-width:25em;margin:34px 0 20px;font-size:20px}
+#abre p{max-width:25em;margin:34px 0 20px;font-size:23px}
 
 .bebida{min-height:128svh;padding-top:12vw;color:var(--tinta,var(--louca))}
 .bebida h2{position:absolute;z-index:-1;left:0;right:0;top:5svh;text-align:center;font-size:min(calc(148vw/var(--n)),23vw);line-height:1;white-space:nowrap;letter-spacing:-.02em;color:var(--palavra)}
-.bebida .texto{max-width:430px}.bebida:nth-of-type(odd) .palco{order:2}.bebida:nth-of-type(odd) .texto{justify-self:end}
+.bebida .texto{max-width:460px}.bebida:nth-of-type(odd) .palco{order:2}.bebida:nth-of-type(odd) .texto{justify-self:end}
 .frase{font:clamp(28px,2.9vw,44px)/1.16 var(--titulo);text-wrap:balance}
-.texto dl{margin:26px 0 0}.texto dl div{display:grid;grid-template-columns:130px 1fr;padding:11px 0;border-top:1px solid}
+.texto dl{margin:26px 0 0}.texto dl div{display:grid;grid-template-columns:150px 1fr;padding:11px 0;border-top:1px solid}
 .texto dt{font-weight:700}
 .preco{margin-top:12px;font:40px/1.2 var(--titulo)}
 #espresso{--fundo:#1b3a22;--palavra:#7fa568}
@@ -42,17 +43,18 @@ section:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--
 .js .servido{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .cheia .servido,.js .servido:focus-within{opacity:1;transform:none}
 #aberto{display:block;color:var(--caramelo);font-weight:700}
-footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:26px var(--pad);font-size:16px}
+footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:26px var(--pad);font-size:19px}
 
 @media(max-width:800px){
+ body{font-size:19px}
  /* a faixa da direita fica livre para o fio descer ao lado do texto */
- header,.texto,footer{padding-right:64px}header{gap:20px;padding-left:var(--pad);padding-top:16px;font-size:16px}.marca{font-size:28px}
+ header,.texto,footer{padding-right:64px}header{gap:16px;padding-left:var(--pad);padding-top:16px;font-size:18px}footer{font-size:18px}.marca{font-size:28px}
  section{grid-template-columns:minmax(0,1fr);gap:0;align-content:start}
  .palco{height:min(92vw,50svh)}
- #abre{padding-top:96px}#abre h1{font-size:min(25vw,17svh)}#abre p{font-size:18px;margin:18px 0 64px}#abre .palco{height:min(86vw,42svh)}
+ #abre{padding-top:96px}#abre h1{font-size:min(25vw,17svh)}#abre p{font-size:20px;margin:18px 0 64px}#abre .palco{height:min(86vw,42svh)}
  .bebida{min-height:0;padding:28vw var(--pad) 15svh}.bebida h2{top:22px;font-size:min(calc(158vw/var(--n)),27vw)}
  .bebida.bebida .palco{order:0}.bebida.bebida .texto{max-width:none;justify-self:stretch;padding-top:26px}
- .texto dl div{grid-template-columns:112px 1fr}
+ .texto dl div{grid-template-columns:122px 1fr}
  #final{min-height:0;padding:12svh var(--pad) 8svh}#final .texto{padding-top:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .servido{opacity:1;transform:none;transition:none}}
@@ -70,7 +72,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;pa
 
 <section class="bebida" id="gelado" style="--n:6"><h2>gelado</h2><div class="palco" data-tipo="gelado"></div><div class="texto"><p class="frase">Coado mais forte, servido direto sobre o gelo.</p><dl><div><dt>Tamanho</dt><dd>300 ml</dd></div><div><dt>Vai bem com</dt><dd>Torta de limão</dd></div></dl><p class="preco">R$ 17</p></div></section>
 
-<section id="final"><div class="palco" data-tipo="final"></div><div class="texto"><h2>A última xícara é sua.</h2><div class="servido"><dl><div><dt>Horário</dt><dd>Terça a domingo, das 8h às 19h<span id="aberto"></span></dd></div><div><dt>Endereço</dt><dd>Rua do Coador, 12</dd></div></dl></div></div></section>
+<section id="final"><div class="palco" data-tipo="final"></div><div class="texto"><h2>A última xícara é sua.</h2><div class="servido"><dl><div><dt>Horário</dt><dd>Terça a domingo, das 8h às 19h<span id="aberto"></span></dd></div><div><dt>Endereço</dt><dd>Rua do Coador,&nbsp;12</dd></div></dl></div></div></section>
 </main>
 <footer><span>© 2026 Fio · Cafeteria fictícia</span><a href="#abre">Voltar ao começo</a></footer>
 
@@ -81,7 +83,7 @@ const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),suave=t=>t*t*(3-2*t)
 const nivel=(t,a,b)=>clamp((t-a)/(b-a))
 const ACHATA=.26,PASSO=8
 // raio da louça em cada altura: v vai de 0 na borda a 1 no fundo
-const PERFIL={abre:v=>1-.42*v**2.4,espresso:v=>1-.3*v**2.6,coado:v=>.84+.16*Math.sin(v*2.4),cappuccino:v=>1-.5*v**2,gelado:v=>1-.2*v,final:v=>1-.48*v**2.2}
+const PERFIL={abre:v=>1-.42*v**2.4,espresso:v=>1-.32*v**1.7,coado:v=>1+.2*Math.sin(Math.PI*v**.9)-.1*v**4,cappuccino:v=>1-.5*v**2,gelado:v=>1-.2*v,final:v=>1-.48*v**2.2}
 // x do fio em uma altura y; pontos são [y,x] em ordem de altura
 function xEm(y,pontos){
  let i=1;while(i<pontos.length-1&&y>pontos[i][0])i++
@@ -89,9 +91,9 @@ function xEm(y,pontos){
  return xa+(xb-xa)*suave(nivel(y,ya,yb))
 }
 // transborda pela frente, dá quase duas voltas por fora e termina embaixo, na frente
-function volta({tipo,cx,ry,R,H}){
+function volta({tipo,cx,ry,R,H,k=ACHATA}){
  const a0=.9,a1=Math.PI*4,n=Math.ceil((a1-a0)*R/PASSO),r=[]
- for(let i=0;i<=n;i++){const v=i/n,a=a0+(a1-a0)*v,raio=R*PERFIL[tipo](v)*(.74+.26*suave(clamp(v/.05))+.3*Math.sin(Math.PI*v)**.7);r.push({x:cx+raio*Math.sin(a),y:ry+v*H+ACHATA*raio*Math.cos(a),z:Math.cos(a),s:.25+.5*Math.sin(Math.PI*v)})}
+ for(let i=0;i<=n;i++){const v=i/n,a=a0+(a1-a0)*v,raio=R*PERFIL[tipo](v)*(.74+.26*suave(clamp(v/.05))+.3*Math.sin(Math.PI*v)**.7);r.push({x:cx+raio*Math.sin(a),y:ry+v*H+(k+(ACHATA-k)*suave(clamp(v/.12)))*raio*Math.cos(a),z:Math.cos(a),s:.25+.5*Math.sin(Math.PI*v)})}
  return r
 }
 function descida(y0,y1,pontos){
@@ -116,19 +118,37 @@ function situacao(dia,h){
 document.documentElement.classList.add('js')
 const tela=$('#cafe'),c=tela.getContext('2d'),palcos=all('.palco'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
 // posição e tamanho de cada louça em relação ao palco
-const MEDIDAS={abre:{R:.35,H:.52,y:.24},espresso:{R:.25,H:.36,y:.34},coado:{R:.23,H:.4,y:.5,filtro:.11},cappuccino:{R:.34,H:.36,y:.36},gelado:{R:.2,H:.66,y:.2},final:{R:.31,H:.36,y:.38}}
+const MEDIDAS={abre:{R:.35,H:.52,y:.24},espresso:{R:.29,H:.32,y:.36},coado:{R:.15,H:.3,y:.505,filtro:.08},cappuccino:{R:.36,H:.34,y:.42},gelado:{R:.175,H:.72,y:.1},final:{R:.31,H:.36,y:.38}}
 const ESMALTE={abre:['#d3e2cb','#1d5a41'],espresso:['#f0ead8','#8b4a22'],cappuccino:['#1d5a41','#e6efdf'],final:['#d3e2cb','#1d5a41'],coado:['#f0ead8','#1d5a41']}
+// louça fotografada, em pixels do recorte original (w × h): centro da boca (x, y), raios da boca (rx, ry), raio por fora (r), base e, nos vidros, o fundo por dentro
+const FOTOS={
+ abre:{w:1027,h:848,x:423,y:92,rx:388,ry:77,r:408,base:844},
+ espresso:{w:928,h:496,x:394,y:60,rx:366,ry:47,r:385,base:490},
+ cappuccino:{w:1110,h:457,x:483,y:62,rx:454,ry:45,r:474,base:452},
+ final:{w:1162,h:604,x:566,y:44,rx:378,ry:33,r:398,base:495,pe:600},
+ coado:{src:'jarra',w:870,h:852,x:435,y:37,rx:356,ry:33,r:362,base:848,fundo:775},
+ gelado:{src:'copo',w:487,h:1089,x:243,y:20,rx:232,ry:17,r:238,base:1086,fundo:920},
+ filtro:{w:1016,h:837,x:507,y:74,rx:470,ry:61,base:834},
+ leiteira:{w:999,h:812,x:500,y:406},
+ gelo:{w:811,h:873,x:405,y:436}
+}
+for(const [n,f] of Object.entries(FOTOS)){f.img=new Image();f.img.onload=f.img.onerror=()=>loucas.length&&montar();f.img.src=`img/${f.src??n}.webp`}
+const pronta=n=>FOTOS[n]?.img.naturalWidth?FOTOS[n]:null
 const CAFE='#3a1709',BEIRA='#96501f',LUZ='#eeb277',LEITE='#f6ecd9'
 let w,h,W,docH,larg,trechos=[],loucas=[],ponta=0,fimT=1,raf=0,antes=0,relogio=0,sobra=0,topo=0,abertura=0,gotas=[],medida=''
 
 function montar(){
- w=document.documentElement.clientWidth;h=innerHeight;docH=document.body.offsetHeight
+ // innerHeight cresce quando o celular afasta a página para caber a tela antiga, ao girar
+ w=document.documentElement.clientWidth;h=document.documentElement.clientHeight;docH=document.body.offsetHeight
  const celular=w<=800,y0=scrollY,faixa=w-26
  larg=clamp(h*.018,10,17);W=Math.min(devicePixelRatio||1,2)
  tela.width=w*W;tela.height=Math.min(docH,h*1.5)*W;tela.style.width=w+'px';tela.style.height=tela.height/W+'px'
  loucas=palcos.map(e=>{
   const b=e.getBoundingClientRect(),S=Math.min(b.width,b.height),m=MEDIDAS[e.dataset.tipo],t=e.parentElement.querySelector('.texto').getBoundingClientRect(),y=b.top+y0
   const V={tipo:e.dataset.tipo,cx:b.left+b.width/2,ry:y+m.y*S,R:m.R*S,H:m.H*S,S,textoA:t.top+y0,textoB:t.bottom+y0,vidro:e.dataset.tipo==='coado'||e.dataset.tipo==='gelado'}
+  const f=pronta(V.tipo);V.k=ACHATA;V.fundo=V.H
+  // sem a foto, fica a louça desenhada
+  if(f){V.foto=f;V.k=f.ry/f.rx;V.esc=V.R/f.r;V.H=(f.base-f.y)*V.esc-ACHATA*V.R*PERFIL[V.tipo](1);V.fundo=f.fundo?(f.fundo-f.y)*V.esc:V.H}
   V.entra=m.filtro?y+m.filtro*S:V.ry;V.base=V.ry+V.H+ACHATA*V.R*PERFIL[V.tipo](1);return V
  })
  fimT=docH-h*.22;trechos=[]
@@ -174,15 +194,21 @@ function fio(T,a,b,yMax=Infinity){
  const faixa=(k,cor,des)=>{c.fillStyle=cor;c.beginPath();for(let i=0;i<n;i++){const [x,y,nx,ny,q]=M.slice(i*5,i*5+5);c.lineTo(x+nx*q*(des+k),y+ny*q*(des+k))}for(let i=n-1;i>=0;i--){const [x,y,nx,ny,q]=M.slice(i*5,i*5+5);c.lineTo(x+nx*q*(des-k),y+ny*q*(des-k))}c.fill()}
  const [x,y,,,q]=M.slice(-5)
  if(fim)bola(x,y,q,BEIRA)
- faixa(1,BEIRA,0);if(fim)bola(x-q*.1,y,q*.72,CAFE);faixa(.7,CAFE,-.12)
+ faixa(1,BEIRA,0);if(fim)bola(x-q*.1,y,q*.72,CAFE);faixa(.84,'#6b2d10',-.05);faixa(.6,CAFE,-.16)
  // brilho que corre com o líquido
- c.strokeStyle=LUZ;c.lineWidth=larg*.13;c.lineCap='round';c.setLineDash([90,26,24,40]);c.lineDashOffset=-relogio*207-a*PASSO
+ c.lineCap='round';c.strokeStyle='#d98a4a55';c.lineWidth=larg*.2;c.beginPath();for(let i=0;i<n;i++){const [x,y,nx,ny,q]=M.slice(i*5,i*5+5);c.lineTo(x+nx*q*.46,y+ny*q*.46)}c.stroke()
+ c.strokeStyle='#ffe0b8';c.lineWidth=larg*.1;c.setLineDash([90,26,24,40]);c.lineDashOffset=-relogio*207-a*PASSO
  c.beginPath();for(let i=0;i<n;i++){const [x,y,nx,ny,q]=M.slice(i*5,i*5+5);c.lineTo(x+nx*q*.5,y+ny*q*.5)}c.stroke();c.setLineDash([])
 }
 function bola(x,y,r,cor){c.fillStyle=cor;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()}
 function gota(x,y,r){c.fillStyle=BEIRA;c.beginPath();c.moveTo(x,y-r*2.3);c.bezierCurveTo(x+r*.3,y-r,x+r,y-r*.6,x+r,y);c.arc(x,y,r,0,Math.PI);c.bezierCurveTo(x-r,y-r*.6,x-r*.3,y-r,x,y-r*2.3);c.fill();bola(x-r*.12,y+r*.05,r*.66,CAFE);bola(x+r*.4,y-r*.25,r*.16,LUZ)}
 function pingar(x,a,b,r){for(let i=0;i<2;i++){const f=reduce.matches?.35+i*.4:(relogio*1.15+i*.5)%1;gota(x,a+(b-a)*f*f,r*clamp(f*5,.3,1))}}
 // parte da volta que passa atrás (-1) ou na frente (1) da louça
+function sombraDaVolta(T,V){
+ c.save();corpo(V);c.clip();c.translate(-larg*.1,larg*.75);c.strokeStyle='#06241816';c.lineCap='round'
+ for(const l of [2.4,2.1,1.8,1.5,1.2,.9,.6,.3]){c.lineWidth=larg*l;c.beginPath();let s=0;for(let i=0;i<T.volta;i++){const o=T.p[i];if(o.t>ponta)break;if(o.z<0||i<12){s=0;continue}s++?c.lineTo(ex(T,i),o.y):c.moveTo(ex(T,i),o.y)}c.stroke()}
+ c.restore()
+}
 function voltaDe(T,lado){for(let i=0;i<T.volta;){let j=i;const s=T.p[i].z>=0?1:-1;while(j<T.volta&&(T.p[j].z>=0?1:-1)===s)j++;if(s===lado)fio(T,Math.max(0,i-3),Math.min(j+3,T.volta+1));i=j}}
 
 /* louça */
@@ -201,12 +227,21 @@ function alca(V,cor){
  traco(V.R*.17,cor);traco(V.R*.17,'#0003');traco(V.R*.1,cor)
 }
 // superfície do café; no vidro sobe do fundo, na xícara aparece pela boca
-const superficie=(V,l)=>V.vidro?V.ry+V.H*(1-.94*l):V.ry+(1-l)*V.H*.6+V.H*.015
+const superficie=(V,l)=>V.vidro?V.ry+V.fundo*(1-.92*l):V.ry+(1-l)*(V.foto?V.k*V.R*2.4:V.H*.6)+V.H*.015
+// café visto através do vidro
+function corpoCafe(V,l){
+ const f=PERFIL[V.tipo],m=V.foto?.95:1,k=V.foto?V.k:ACHATA,a=superficie(V,l),b=V.ry+V.fundo,raio=y=>V.R*f(clamp((y-V.ry)/V.H))*m,rb=raio(b)
+ c.beginPath();for(let i=0;i<=20;i++){const y=a+(b-a)*i/20;c.lineTo(V.cx-raio(y),y)}
+ c.bezierCurveTo(V.cx-rb*.88,b+rb*k*1.33,V.cx+rb*.88,b+rb*k*1.33,V.cx+rb,b)
+ for(let i=20;i>=0;i--){const y=a+(b-a)*i/20;c.lineTo(V.cx+raio(y),y)}
+ const g=c.createLinearGradient(V.cx-V.R,0,V.cx+V.R,0);g.addColorStop(0,'#6b2d10f0');g.addColorStop(.25,'#3a1709f0');g.addColorStop(.75,'#2a0f06f0');g.addColorStop(1,'#5a2610f0');c.fillStyle=g;c.fill()
+}
 function liquido(V,l){
  if(l<=0)return
  const y=superficie(V,l),r=V.R*PERFIL[V.tipo](clamp((y-V.ry)/V.H))*.93
- oval(V.cx,y,r,BEIRA);oval(V.cx,y,r*.95,CAFE)
- c.save();c.beginPath();c.ellipse(V.cx,y,r,r*ACHATA,0,0,7);c.clip();c.translate(V.cx,y);c.scale(1,ACHATA)
+ oval(V.cx,y,r,BEIRA,V.k)
+ {const g=c.createLinearGradient(V.cx-r,y-r*V.k,V.cx+r*.6,y+r*V.k);g.addColorStop(0,'#7a3a18');g.addColorStop(.35,'#4a1e0b');g.addColorStop(.7,'#2a0f06');g.addColorStop(1,'#4a1e0b');oval(V.cx,y,r*.965,g,V.k)}
+ c.save();c.beginPath();c.ellipse(V.cx,y,r,r*V.k,0,0,7);c.clip();c.translate(V.cx,y);c.scale(1,V.k)
  if(V.tipo==='espresso'){c.globalAlpha=l;c.strokeStyle='#c98543';c.lineWidth=r*.34;c.beginPath();c.arc(0,0,r*.9,0,7);c.stroke();c.strokeStyle='#e6ad69';c.lineWidth=r*.05;for(let i=0;i<5;i++){c.beginPath();c.arc(0,0,r*(.7+i%2*.14),i*1.26+relogio*.25,i*1.26+.8+relogio*.25);c.stroke()}}
  else if(V.tipo==='cappuccino'){c.globalAlpha=clamp(l*2);c.fillStyle='#b87440';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.lineCap='round';c.strokeStyle=LEITE
   for(let b=0;b<2;b++){c.beginPath();for(let i=0;i<=60;i++){const a=b*Math.PI+i*.13+relogio*.7,q=r*(.06+i/60*.86);c.lineWidth=r*.17;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.stroke()}}
@@ -217,8 +252,8 @@ function gelo(V,l){
  const y=superficie(V,l),t=V.R*.62
  ;[[-.36,.5,.3],[.34,.42,-.25],[-.05,1.35,.6],[-.4,2.3,-.2],[.36,2.15,.35]].forEach(([dx,dy,g],i)=>{
   // sem café os cubos ficam empilhados no fundo; com café, boiam
-  const fundo=V.ry+V.H-t*(.55+Math.floor((4-i)/2)*.95),yy=Math.min(fundo,y+dy*t+(reduce.matches?0:Math.sin(relogio*1.3+i*2)*3)*l)
-  c.save();c.translate(V.cx+dx*V.R*1.05,yy);c.rotate(g+(reduce.matches?0:Math.sin(relogio+i)*.05*l));c.beginPath();c.roundRect(-t/2,-t/2,t,t,t*.18);c.fillStyle='#dff3ee66';c.fill();c.strokeStyle='#f2fffb99';c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(-t*.28,t*.1);c.lineTo(-t*.28,-t*.28);c.lineTo(t*.1,-t*.28);c.stroke();c.restore()})
+  const fundo=V.ry+V.fundo-t*(.55+Math.floor((4-i)/2)*.95),yy=Math.min(fundo,y+dy*t+(reduce.matches?0:Math.sin(relogio*1.3+i*2)*3)*l)
+  c.save();c.translate(V.cx+dx*V.R*1.05,yy);c.rotate(g+(reduce.matches?0:Math.sin(relogio+i)*.05*l));const f=pronta('gelo');if(f){por(f,0,0,t*1.12/f.w);return c.restore()}c.beginPath();c.roundRect(-t/2,-t/2,t,t,t*.18);c.fillStyle='#dff3ee66';c.fill();c.strokeStyle='#f2fffb99';c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(-t*.28,t*.1);c.lineTo(-t*.28,-t*.28);c.lineTo(t*.1,-t*.28);c.stroke();c.restore()})
 }
 function vapor(V,l){
  const f=clamp((l-.6)/.4);if(!f||V.tipo==='gelado')return
@@ -227,9 +262,15 @@ function vapor(V,l){
  for(let k=-1;k<2;k++){const a=V.S*.17,x0=V.cx+k*V.R*.42,g=c.createLinearGradient(0,y-a*1.5,0,y);g.addColorStop(0,'#fff0');g.addColorStop(.5,`rgba(255,255,255,${.2*f})`);g.addColorStop(1,'#fff0');c.strokeStyle=g;c.lineWidth=V.R*.09;c.beginPath();for(let i=0;i<=14;i++)c.lineTo(x0+Math.sin(i*.55+relogio*1.6+k*2)*V.R*.09,y-a*1.5*i/14);c.stroke()}
 }
 function filtro(V,T,l){
+ const f=pronta('filtro'),s=clamp(l*7)
+ if(f){
+  // o prato do filtro apoia na boca da jarra
+  const e=(V.ry+V.R*.1-V.entra)/(f.base-f.y),yy=V.entra+f.ry*e*(.3+(1-s)*1.6)
+  return comBoca(f,V.cx,V.entra,e,()=>{if(s){oval(V.cx,yy,f.rx*e*.88,BEIRA,.13);oval(V.cx,yy,f.rx*e*.85,CAFE,.13)}},()=>fio(T,T.volta,T.p.length-1,yy))
+ }
  const R=V.S*.29,A=V.S*.34,y=V.entra,[cor,borda]=ESMALTE.coado,p=V.S*.045
  oval(V.cx,y,R,borda);oval(V.cx,y,R*.95,'#d9c9a6')
- const s=clamp(l*7);if(s){const yy=y+(1-s)*A*.4+4;c.save();c.beginPath();c.ellipse(V.cx,y,R*.95,R*.95*ACHATA,0,0,7);c.clip();oval(V.cx,yy,R*.86,BEIRA);oval(V.cx,yy,R*.8,CAFE);c.restore()}
+ if(s){const yy=y+(1-s)*A*.4+4;c.save();c.beginPath();c.ellipse(V.cx,y,R*.95,R*.95*ACHATA,0,0,7);c.clip();oval(V.cx,yy,R*.86,BEIRA);oval(V.cx,yy,R*.8,CAFE);c.restore()}
  fio(T,T.volta,T.p.length-1,y+(1-s)*A*.4+5)
  c.beginPath();c.moveTo(V.cx-R,y);c.lineTo(V.cx-p,y+A);c.lineTo(V.cx+p,y+A);c.lineTo(V.cx+R,y);c.ellipse(V.cx,y,R,R*ACHATA,0,0,Math.PI);sombra(V.cx,R,cor)
  c.strokeStyle='#0002';c.lineWidth=3;for(let i=-2;i<3;i++){c.beginPath();c.moveTo(V.cx+i*R*.36,y+R*.34);c.lineTo(V.cx+i*p*.4,y+A*.9);c.stroke()}
@@ -238,28 +279,56 @@ function filtro(V,T,l){
  oval(V.cx,V.ry-V.S*.045,V.R*1.12,borda,.2);oval(V.cx,V.ry-V.S*.055,V.R*1.12,cor,.2)
 }
 function leiteira(V,l){
- const s=V.S*.13,x=V.cx-V.R-s*.35,y=V.ry-V.S*.25,corre=clamp((l-.12)*8)*(reduce.matches?0:1-clamp((l-.96)*30))
+ const corre=clamp((l-.12)*8)*(reduce.matches?0:1-clamp((l-.96)*30)),f=pronta('leiteira')
+ if(f){
+  const e=V.S*.24/f.h,g=.15+.6*corre,x=V.cx-V.S*.35,y=V.ry-V.S*.19,bx=x+(490*Math.cos(g)+345*Math.sin(g))*e,by=y+(490*Math.sin(g)-345*Math.cos(g))*e
+  if(corre){c.strokeStyle=LEITE;c.lineWidth=larg*.62*corre;c.lineCap='round';c.beginPath();c.moveTo(bx-4,by);c.quadraticCurveTo(bx+V.S*.035,by+2,bx+V.S*.04,superficie(V,l));c.stroke()}
+  c.save();c.translate(x,y);c.rotate(g);por(f,0,0,e);return c.restore()
+ }
+ const s=V.S*.13,x=V.cx-V.R-s*.35,y=V.ry-V.S*.25
  if(corre){const y1=V.ry+4;c.strokeStyle=LEITE;c.lineWidth=larg*.62*corre;c.lineCap='round';c.beginPath();c.moveTo(x+s*.9,y-s*.32);c.bezierCurveTo(x+s*1.7,y-s*.5,V.cx-V.R*.42,y,V.cx-V.R*.36,y1);c.stroke()}
  c.save();c.translate(x,y);c.rotate(.35+.4*corre)
  c.strokeStyle='#e6efdf';c.lineWidth=s*.17;c.beginPath();c.arc(-s*.72,s*.1,s*.42,1,5.2);c.stroke()
  c.beginPath();c.moveTo(-s*.55,-s*.85);c.lineTo(s*.95,-s*.9);c.quadraticCurveTo(s*.5,-s*.4,s*.75,s*.85);c.quadraticCurveTo(0,s*1.05,-s*.75,s*.85);c.quadraticCurveTo(-s*.45,0,-s*.55,-s*.85);sombra(0,s*.85,'#e6efdf')
  c.strokeStyle='#1d5a41';c.lineWidth=4;c.beginPath();c.moveTo(-s*.55,-s*.85);c.lineTo(s*.95,-s*.9);c.stroke();c.restore()
 }
+function chao(V){
+ c.save();c.translate(V.cx,V.foto?.pe?V.ry+(V.foto.pe-V.foto.y)*V.esc-V.R*.05:V.base-V.R*.05);c.scale(1,.17);const g=c.createRadialGradient(0,0,V.R*.35,0,0,V.R*1.35);g.addColorStop(0,'#000a');g.addColorStop(.45,'#0005');g.addColorStop(1,'#0000');c.fillStyle=g;c.beginPath();c.arc(0,0,V.R*1.35,0,7);c.fill();c.restore()
+}
+const por=(f,x,y,e)=>c.drawImage(f.img,x-f.x*e,y-f.y*e,f.w*e,f.h*e)
+// peça com boca: café por dentro, depois o que cai, depois a frente da peça por cima
+function comBoca(f,x,y,e,dentro,cai){
+ const boca=()=>c.ellipse(x,y,f.rx*e,f.ry*e,0,0,7),L=f.w*e
+ por(f,x,y,e)
+ c.save();c.beginPath();boca();c.clip();dentro();c.restore()
+ cai()
+ // tudo abaixo do centro da boca, menos a própria boca
+ c.save();c.beginPath();c.rect(x-L,y,L*2,f.h*e);c.clip();c.beginPath();c.rect(x-L,y-L,L*2,L+f.h*e*2);boca();c.clip('evenodd');por(f,x,y,e);c.restore()
+}
+function fotografada(V,T,P,l){
+ comBoca(V.foto,V.cx,V.ry,V.esc,()=>liquido(V,l),()=>{
+  if(V.tipo==='cappuccino')leiteira(V,l)
+  if(P)return fio(T,T.volta,T.p.length-1,superficie(V,l))
+  fio(T,T.volta,T.p.length-1);if(ponta>=V.t0)pingar(V.cx,T.p.at(-1).y+larg,superficie(V,l),larg*.55)
+ })
+}
 function louca(V,k){
  const T=trechos[k],P=trechos[k+1],l=reduce.matches?1:nivel(ponta,V.t0+(V.t1-V.t0)*.12,V.t1),f=PERFIL[V.tipo],[cor,borda]=ESMALTE[V.tipo]??[]
  V.l=l
- oval(V.cx,V.base-V.R*.08,V.R*1.25,'#0003',.2)
+ chao(V)
  if(P)voltaDe(P,-1)
  if(V.vidro){
-  c.strokeStyle='#eafff455';c.lineWidth=3;c.beginPath();c.ellipse(V.cx,V.ry,V.R*f(0),V.R*f(0)*ACHATA,0,Math.PI,0);c.stroke()
-  if(l>0){corpo(V,1-.94*l);c.fillStyle='#3a1709ee';c.fill()}
+  if(!V.foto){c.strokeStyle='#eafff455';c.lineWidth=3;c.beginPath();c.ellipse(V.cx,V.ry,V.R*f(0),V.R*f(0)*ACHATA,0,Math.PI,0);c.stroke()}
+  if(l>0)corpoCafe(V,l)
   if(V.tipo==='gelado')fio(T,T.volta,T.p.length-1,superficie(V,l))
   liquido(V,l)
   if(V.tipo==='gelado')gelo(V,l)
   else if(l>0)pingar(V.cx,V.ry-V.S*.03,superficie(V,l),larg*.42)
-  corpo(V);const g=c.createLinearGradient(V.cx-V.R,0,V.cx+V.R,0);[[0,'#eafff455'],[.12,'#eafff40a'],[.2,'#ffffff4d'],[.27,'#eafff40a'],[.9,'#eafff40a'],[1,'#eafff455']].forEach(p=>g.addColorStop(...p));c.fillStyle=g;c.fill();c.strokeStyle='#eafff48c';c.lineWidth=2.5;c.stroke()
+  if(V.foto)por(V.foto,V.cx,V.ry,V.esc)
+  else{corpo(V);const g=c.createLinearGradient(V.cx-V.R,0,V.cx+V.R,0);[[0,'#eafff455'],[.12,'#eafff40a'],[.2,'#ffffff4d'],[.27,'#eafff40a'],[.9,'#eafff40a'],[1,'#eafff455']].forEach(p=>g.addColorStop(...p));c.fillStyle=g;c.fill();c.strokeStyle='#eafff48c';c.lineWidth=2.5;c.stroke()}
   if(V.tipo==='coado')filtro(V,T,l)
- }else{
+ }else if(V.foto)fotografada(V,T,P,l)
+ else{
   if(!P){const y=V.ry+V.H*1.02;oval(V.cx,y+9,V.R*1.55,borda,.24);oval(V.cx,y,V.R*1.55,cor,.24);oval(V.cx,y+2,V.R*1.05,'#0002',.24)}
   alca(V,cor)
   oval(V.cx,V.ry,V.R,borda);oval(V.cx,V.ry,V.R*.95,cor);{const g=c.createLinearGradient(0,V.ry-V.R*ACHATA,0,V.ry+V.R*ACHATA);g.addColorStop(0,'#062418b3');g.addColorStop(1,'#0624184d');oval(V.cx,V.ry,V.R*.95,g)}
@@ -271,11 +340,11 @@ function louca(V,k){
   c.strokeStyle=borda;c.lineWidth=Math.max(5,V.R*.05);c.lineCap='butt';c.beginPath();c.ellipse(V.cx,V.ry,V.R*.975,V.R*.975*ACHATA,0,0,Math.PI);c.stroke()
  }
  vapor(V,l)
- if(P)voltaDe(P,1)
+ if(P){if(!V.vidro)sombraDaVolta(P,V);voltaDe(P,1)}
 }
 
 function quadro(agora){
- raf=0;const dt=Math.min(agora-antes,50)/1000;antes=agora
+ raf=0;const dt=clamp(agora-antes,0,50)/1000;antes=agora
  const parado=reduce.matches
  if(!parado)relogio+=dt
  const alvo=Math.min(scrollY+h*.78,fimT)
