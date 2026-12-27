@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
 const src=html.match(/\/\* fio:inicio \*\/([\s\S]*?)\/\* fio:fim \*\//)[1]
-const {nivel,xEm,volta,descida,alisar,helice,folha,mola,situacao,PERFIL}=new Function(src+';return{nivel,xEm,volta,descida,alisar,helice,folha,mola,situacao,PERFIL}')()
+const {nivel,xEm,volta,descida,alisar,helice,folha,tombo,mola,situacao,PERFIL}=new Function(src+';return{nivel,xEm,volta,descida,alisar,helice,folha,tombo,mola,situacao,PERFIL}')()
 
 let antes=0
 for(let t=-50;t<300;t++){const n=nivel(t,0,200);assert(n>=antes&&n>=0&&n<=1);antes=n}
@@ -27,6 +27,9 @@ for(const p of [.1,.45,.8,.9,1]){
  const pontos=folha(p).flatMap(m=>m.p);assert(pontos.every(q=>q.every(Number.isFinite)),'folha com ponto inválido em '+p)
  assert(pontos.every(q=>Math.hypot(...q)<1),'a folha sai da xícara em '+p);assert(Math.abs(pontos.reduce((s,q)=>s+q[0],0)/pontos.length)<.01,'folha torta em '+p)
 }
+
+assert.equal(tombo(0),1);assert(Math.abs(tombo(.5))<1e-9&&Math.abs(tombo(.8))<1e-9&&Math.abs(tombo(1))<1e-9,'o gelo toca o fundo e termina pousado')
+for(let p=.01;p<=1;p+=.01){assert(tombo(p)>=-1e-9&&tombo(p)<=1,'o gelo atravessa o fundo em '+p);assert(Math.abs(tombo(p)-tombo(p-.01))<.06,'o gelo salta em '+p)}
 
 const d=new Float32Array(80),v=new Float32Array(80);v[40]=30
 let pico=0;for(let i=0;i<900;i++){mola(d,v,0,79);pico=Math.max(pico,...d.map(Math.abs))}
