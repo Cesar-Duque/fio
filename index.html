@@ -133,6 +133,12 @@ function folha(p){
  for(const m of manchas)for(const q of m.p)q[1]+=risco*.28*Math.exp(-Math.sqrt(q[0]*q[0]+.0006)/.16)*nivel(q[1],-1,-.35)
  return manchas
 }
+// altura de um cubo de gelo que cai (1 = no alto, 0 = pousado), com dois quiques
+function tombo(p){
+ if(p<.5)return 1-(p/.5)**2
+ const [a,b,alto]=p<.8?[.5,.8,.13]:[.8,1,.035],u=clamp((p-a)/(b-a))
+ return 4*alto*u*(1-u)
+}
 // média dos vizinhos: tira a quina onde a volta vira queda
 function alisar(p,k=6){return p.map((o,i)=>{const m=Math.min(k,i,p.length-1-i);let x=0,y=0;for(let j=i-m;j<=i+m;j++){x+=p[j].x;y+=p[j].y}return{...o,x:x/(2*m+1),y:y/(2*m+1)}})}
 // um passo (1/60 s) das molas laterais, com puxão dos vizinhos
@@ -174,7 +180,7 @@ const FOTOS={
 for(const [n,f] of Object.entries(FOTOS)){f.img=new Image();f.img.onload=f.img.onerror=()=>loucas.length&&montar();f.img.src=`img/${f.src??n}.webp`}
 const pronta=n=>FOTOS[n]?.img.naturalWidth?FOTOS[n]:null
 const CAFE='#3a1709',BEIRA='#96501f',LUZ='#eeb277',LEITE='#f6ecd9'
-let w,h,W,docH,larg,trechos=[],loucas=[],ponta=0,fimT=1,raf=0,antes=0,relogio=0,sobra=0,topo=0,abertura=0,gotas=[],medida=''
+let w,h,W,docH,larg,trechos=[],loucas=[],ponta=0,fimT=1,raf=0,antes=0,relogio=0,sobra=0,topo=0,abertura=0,gotas=[],medida='',cubos=[0,0,0,0,0]
 
 // xícara vista de cima, em relação ao quadro fixo; o café cai na altura `cai`
 function deCima(){
@@ -199,7 +205,7 @@ function montar(){
  fimT=docH-h*.22;trechos=[]
  loucas.forEach((V,k)=>{
   const D=(loucas[k+1]?.entra??0)-V.entra,ultima=k===loucas.length-1
-  V.t0=V.entra;V.t1=ultima?fimT-h*(celular?.14:.03):V.t0+Math.min(.2*D,.24*h);V.t2=V.t1+Math.min(.27*D,.34*h)
+  V.t0=V.entra;V.t1=ultima?fimT-h*(celular?.14:.03):V.t0+(V.tipo==='gelado'?Math.min(.3*D,.42*h):Math.min(.2*D,.24*h));V.t2=V.t1+Math.min(.27*D,.34*h)
   if(ultima)V.t0=Math.min(V.t0,V.t1-h*.12)
   const A=loucas[k-1],p=A?volta(A):[],n=p.length,pára=ultima?V.entra-Math.min(h*.2,V.S*.32):V.entra
   const de=A?A.base:V.grao?V.grao.y-V.grao.H*.05:-20,perto=Math.min(V.entra-V.S*.2,pára-60)
@@ -219,7 +225,7 @@ function montar(){
   q.forEach((o,i)=>o.t=!A?o.y:i<n?A.t1+(A.t2-A.t1)*i/n:A.t2+(V.t0-A.t2)*(i-n)/(total-n))
   if(corte)q.forEach((o,i)=>{if(i>=corte.i)o.t=corte.tSai+(V.t0-corte.tSai)*(i-corte.i)/(total-corte.i);else if(i>=n)o.t=A.t2+(Math.max(A.t2+1,corte.cai)-A.t2)*nivel(o.y,q[n].y,corte.cai)})
   // continuação dentro da louça; o desenho para na superfície
-  if(!ultima){const f=V.tipo==='coado'?V.S*.12:V.H*.95;for(let y=PASSO;y<f;y+=PASSO)q.push({x:V.cx+(V.tipo==='gelado'?Math.sin(y/f*Math.PI*3)*V.R*.4*clamp(y/40):0),y:V.entra+y,z:1,s:0,t:V.t0+y/f*(V.t1-V.t0)*.25})}
+  if(!ultima){const f=V.tipo==='coado'?V.S*.12:V.H*.95;for(let y=PASSO;y<f;y+=PASSO)q.push({x:V.cx+(V.tipo==='gelado'?Math.sin(y/f*Math.PI*3)*V.R*.4*clamp(y/40):0),y:V.entra+y,z:1,s:0,t:V.t0+y/f*(V.t1-V.t0)*(V.tipo==='gelado'?.4:.25)})}
   trechos.push({p:q,volta:n,d:new Float32Array(q.length),v:new Float32Array(q.length),fino:V.tipo==='espresso'?.72:1,solto:ultima,corte})
  })
  pedir()
@@ -337,8 +343,36 @@ function gelo(V,l){
  const y=superficie(V,l),t=V.R*.62
  ;[[-.36,.5,.3],[.34,.42,-.25],[-.05,1.35,.6],[-.4,2.3,-.2],[.36,2.15,.35]].forEach(([dx,dy,g],i)=>{
   // sem café os cubos ficam empilhados no fundo; com café, boiam
-  const fundo=V.ry+V.fundo-t*(.55+Math.floor((4-i)/2)*.95),yy=Math.min(fundo,y+dy*t+(reduce.matches?0:Math.sin(relogio*1.3+i*2)*3)*l)
-  c.save();c.translate(V.cx+dx*V.R*1.05,yy);c.rotate(g+(reduce.matches?0:Math.sin(relogio+i)*.05*l));const f=pronta('gelo');if(f){por(f,0,0,t*1.12/f.w);return c.restore()}c.beginPath();c.roundRect(-t/2,-t/2,t,t,t*.18);c.fillStyle='#dff3ee66';c.fill();c.strokeStyle='#f2fffb99';c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(-t*.28,t*.1);c.lineTo(-t*.28,-t*.28);c.lineTo(t*.1,-t*.28);c.stroke();c.restore()})
+  const fundo=V.ry+V.fundo-t*(.55+Math.floor((4-i)/2)*.95),pousa=Math.min(fundo,y+dy*t+(reduce.matches?0:Math.sin(relogio*1.3+i*2)*t*.06)*l),q=cubos[4-i],a=tombo(q),yy=pousa-a*(pousa-V.ry+V.S*.3)
+  if(!q)return
+  c.save();c.globalAlpha=clamp(q*9);c.translate(V.cx+dx*V.R*1.05,yy);c.rotate(g+a*(i%2?1.5:-1.5)+(reduce.matches?0:Math.sin(relogio+i)*.05*l));const f=pronta('gelo');if(f){por(f,0,0,t*1.12/f.w);return c.restore()}c.beginPath();c.roundRect(-t/2,-t/2,t,t,t*.18);c.fillStyle='#dff3ee66';c.fill();c.strokeStyle='#f2fffb99';c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(-t*.28,t*.1);c.lineTo(-t*.28,-t*.28);c.lineTo(t*.1,-t*.28);c.stroke();c.restore()})
+}
+// solta os cubos um a um conforme o fio chega; a queda corre no tempo, e rolar de volta os recolhe
+function soltar(V,dt){
+ const visto=V.base>topo&&V.entra-V.S*.4<topo+h
+ cubos=cubos.map((q,i)=>{
+  if(reduce.matches)return 1
+  const cai=ponta>=V.t0+h*(.04*i-.03)
+  return visto?clamp(q+(cai?(i&&cubos[i-1]<.25?0:dt/.95):-dt/.45)):+cai
+ })
+}
+// vidro gelado: embaça depois que enche, junta gotinhas e algumas escorrem
+function embaca(V){
+ const f=reduce.matches?1:suave(nivel(ponta,V.t1-h*.06,V.t1+h*.2));if(!f)return
+ const raio=y=>V.R*PERFIL.gelado(clamp((y-V.ry)/V.H))*.97,a=V.ry+V.H*.05,b=V.ry+V.fundo,acaso=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)}
+ c.save();c.globalAlpha=f
+ c.beginPath();for(const y of [a,b])c.lineTo(V.cx-raio(y),y);for(const y of [b,a])c.lineTo(V.cx+raio(y),y);c.closePath();c.clip()
+ for(const [g,pontos] of [[c.createLinearGradient(V.cx-V.R,0,V.cx+V.R,0),[[0,.5],[.16,.2],[.36,.04],[.64,.03],[.84,.18],[1,.5]]],[c.createLinearGradient(0,a,0,b),[[0,0],[.1,.14],[.4,.05],[1,.02]]]]){for(const [o,q] of pontos)g.addColorStop(o,`rgba(222,240,236,${q})`);c.fillStyle=g;c.fillRect(V.cx-V.R,a,V.R*2,b-a)}
+ const pinga=(x,y,r)=>{c.beginPath();c.ellipse(x,y,r,r*1.18,0,0,7);c.fillStyle='#e4f4f04d';c.fill();c.strokeStyle='#04201c66';c.lineWidth=r*.28;c.beginPath();c.arc(x,y,r*.86,.3,2.6);c.stroke();bola(x-r*.3,y-r*.35,r*.26,'#fffffff0')}
+ for(let i=0;i<100;i++){const y=a+(b-a)*(.06+.9*acaso(i)),u=acaso(i+90)*2-1;pinga(V.cx+u*raio(y)*.94,y,V.R*(.013+.036*acaso(i+200)**3)*clamp(f*1.6-acaso(i+300)*.6))}
+ // as que escorrem param e seguem, e limpam o vidro por onde passam
+ for(let i=0;i<4;i++){
+  const v=reduce.matches?.3+i*.17:(relogio*(.1+.03*acaso(i+7))+acaso(i+40))%1,anda=clamp(v*1.1+.05*Math.sin(v*21)),y0=a+(b-a)*(.08+.16*acaso(i+60)),y=y0+(b-y0)*anda,x=V.cx+[-.68,.2,.62,-.2][i]*V.R*.8+Math.sin(y*.05+i)*V.R*.012,r=V.R*.055
+  c.globalAlpha=f*clamp(v*8)*clamp((1-v)*8)
+  const g=c.createLinearGradient(0,y0,0,y);g.addColorStop(0,'#1b0c0600');g.addColorStop(1,'#1b0c0660');c.strokeStyle=g;c.lineWidth=r*1.3;c.lineCap='round';c.beginPath();c.moveTo(x,y0);c.lineTo(x,y);c.stroke()
+  pinga(x,y,r)
+ }
+ c.restore()
 }
 function vapor(V,l){
  const f=clamp((l-.6)/.4);if(!f||V.tipo==='gelado')return
@@ -450,7 +484,7 @@ function fotografada(V,T,P,l){
  })
 }
 function louca(V,k){
- const T=trechos[k],P=trechos[k+1],l=reduce.matches?1:nivel(ponta,V.t0+(V.t1-V.t0)*.12,V.t1),f=PERFIL[V.tipo],[cor,borda]=ESMALTE[V.tipo]??[]
+ const T=trechos[k],P=trechos[k+1],l=reduce.matches?1:nivel(ponta,V.t0+(V.t1-V.t0)*(V.tipo==='gelado'?.42:.12),V.t1),f=PERFIL[V.tipo],[cor,borda]=ESMALTE[V.tipo]??[]
  V.l=l
  chao(V)
  if(P)voltaDe(P,-1)
@@ -464,6 +498,7 @@ function louca(V,k){
   if(V.foto)por(V.foto,V.cx,V.ry,V.esc)
   else{corpo(V);const g=c.createLinearGradient(V.cx-V.R,0,V.cx+V.R,0);[[0,'#eafff455'],[.12,'#eafff40a'],[.2,'#ffffff4d'],[.27,'#eafff40a'],[.9,'#eafff40a'],[1,'#eafff455']].forEach(p=>g.addColorStop(...p));c.fillStyle=g;c.fill();c.strokeStyle='#eafff48c';c.lineWidth=2.5;c.stroke()}
   if(V.tipo==='coado')filtro(V,T,l)
+  else embaca(V)
  }else if(V.foto)fotografada(V,T,P,l)
  else{
   if(!P){const y=V.ry+V.H*1.02;oval(V.cx,y+9,V.R*1.55,borda,.24);oval(V.cx,y,V.R*1.55,cor,.24);oval(V.cx,y+2,V.R*1.05,'#0002',.24)}
@@ -518,6 +553,7 @@ function quadro(agora){
  tela.style.transform=`translate3d(0,${topo}px,0)`
  c.setTransform(W,0,0,W,0,-topo*W);c.clearRect(0,topo,w,ch)
  if(!parado){sobra=Math.min(sobra+dt*60,3);for(;sobra>=1;sobra--){trechos.forEach(T=>{if(T.p.at(-1).y>topo-200&&T.p[0].y<topo+ch+200)mola(T.d,T.v,0,T.p.length-1)});gotas=gotas.filter(g=>{g.vy+=.5;g.x+=g.vx;g.y+=g.vy;return g.y<topo+ch+40})}}
+ soltar(loucas.find(V=>V.tipo==='gelado'),dt)
  loucas.forEach((V,k)=>{
   const vista=V.entra-V.S*.4<topo+ch&&V.base+V.S*.2>topo
   if(vista)louca(V,k)
