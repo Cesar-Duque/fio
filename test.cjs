@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
 const src=html.match(/\/\* fio:inicio \*\/([\s\S]*?)\/\* fio:fim \*\//)[1]
-const {nivel,xEm,volta,descida,alisar,mola,situacao,PERFIL}=new Function(src+';return{nivel,xEm,volta,descida,alisar,mola,situacao,PERFIL}')()
+const {nivel,xEm,volta,descida,alisar,helice,mola,situacao,PERFIL}=new Function(src+';return{nivel,xEm,volta,descida,alisar,helice,mola,situacao,PERFIL}')()
 
 let antes=0
 for(let t=-50;t<300;t++){const n=nivel(t,0,200);assert(n>=antes&&n>=0&&n<=1);antes=n}
@@ -16,6 +16,11 @@ for(const tipo of Object.keys(PERFIL)){
  const fio=alisar([...p,...descida(base+8,1400,[[base,300],[base+40,300],[1200,900]])])
  for(let i=1;i<fio.length;i++)assert(Math.hypot(fio[i].x-fio[i-1].x,fio[i].y-fio[i-1].y)<24,`${tipo}: salto no ponto ${i}`)
 }
+
+const fita=helice(80,300),ultimo=fita.at(-1)
+assert(Math.abs(fita[0].x+80)<1e-6,'a fita nasce à esquerda, no bico');assert(Math.abs(ultimo.x)<1e-6&&Math.abs(ultimo.y-300)<1e-6,'a fita fecha no fio')
+assert(fita.some(o=>o.z<-.9)&&fita.some(o=>o.z>.9),'a fita passa atrás e na frente')
+for(let i=1;i<fita.length;i++)assert(Math.hypot(fita[i].x-fita[i-1].x,fita[i].y-fita[i-1].y)<24,'salto na fita '+i)
 
 const d=new Float32Array(80),v=new Float32Array(80);v[40]=30
 let pico=0;for(let i=0;i<900;i++){mola(d,v,0,79);pico=Math.max(pico,...d.map(Math.abs))}
