@@ -209,7 +209,7 @@ function montar(){
   const corte=A?.tipo==='cappuccino'?{}:null
   if(corte){
    // o fio cai na xícara vista de cima, some nela e outro sai pela borda
-   const X=deCima(),t0=quadroLatte.offsetTop,fim=t0+quadroLatte.offsetHeight,cai=t0+X.cai,xs=celular?X.x+X.r*.57:V.cx,sai=fim-X.H+X.y+Math.sqrt(X.r**2-(xs-X.x)**2)
+   const X=deCima(),t0=quadroLatte.offsetTop,fim=t0+quadroLatte.offsetHeight,cai=t0+X.cai,xs=X.x+(celular?X.r*.57:Math.max(-X.r*.6,Math.min(X.r*.6,V.cx-X.x))),sai=fim-X.H+X.y+Math.sqrt(X.r**2-(xs-X.x)**2)
    p.push(...descida(de+PASSO,cai+h*.4,celular?[[de,A.cx],[Math.max(de+1,A.textoA+36),faixa],[A.textoB,faixa],[Math.max(A.textoB+40,cai-h*.04),X.x]]:[[de,A.cx],[Math.max(de,A.textoB)+16,A.cx],[Math.max(de,A.textoB,t0-h*.1)+90,X.x]]))
    corte.i=p.length;corte.cy=fim-X.H+X.y;corte.cai=cai;corte.sai=sai;corte.tSai=Math.max(sai,fim-h*.2)
    p.push(...descida(sai,pára,celular?[[sai,xs],[sai+X.r*.4,faixa],[fim-X.H*.05,faixa],[Math.max(fim+40,perto),V.cx]]:[[sai,xs],[perto,V.cx]]))
