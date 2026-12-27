@@ -40,6 +40,11 @@ section:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--
 #coado{--fundo:#35593f;--palavra:#a9cba6}
 #cappuccino{--fundo:#93b08d;--palavra:#234a36;--tinta:#0f2a1f}
 #gelado{--fundo:#0d4742;--palavra:#76b3a5}
+/* a xícara vista de cima; fica parada enquanto a folha se desenha e cobre o fio que passa por trás */
+#latte{position:relative;z-index:1;height:260svh;background:#234a36}
+#latte div{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding:0 var(--pad)}
+#folha{position:absolute;inset:0;width:100%;height:100%}
+#latte .frase{position:relative;max-width:7.5em;font-size:clamp(34px,4vw,66px)}
 
 #final{--fundo:var(--garrafa);min-height:112svh;padding-top:16svh}
 #final h2{font-size:clamp(42px,6vw,96px);line-height:.98;text-wrap:balance}
@@ -58,9 +63,10 @@ footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;pa
  .bebida{min-height:0;padding:28vw var(--pad) 15svh}.bebida h2{top:22px;font-size:min(calc(158vw/var(--n)),27vw)}
  .bebida.bebida .palco{order:0}.bebida.bebida .texto{max-width:none;justify-self:stretch;padding-top:26px}
  .texto dl div{grid-template-columns:122px 1fr}
+ #latte{height:220svh}#latte div{align-items:end;padding-bottom:9svh}#latte .frase{max-width:none}
  #final{min-height:0;padding:12svh var(--pad) 8svh}#final .texto{padding-top:22px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .servido{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#latte{height:100svh}html{scroll-behavior:auto}.js .servido{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <canvas id="cafe" aria-hidden="true"></canvas>
 <header><a class="marca" href="#abre">Fio</a><a href="#espresso">Bebidas</a><a href="#final">Onde fica</a></header>
@@ -72,6 +78,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;pa
 <section class="bebida" id="coado" style="--n:5"><h2>coado</h2><div class="palco" data-tipo="coado"></div><div class="texto"><p class="frase">Passado no filtro de papel, gota por gota.</p><dl><div><dt>Tamanho</dt><dd>240 ml</dd></div><div><dt>Vai bem com</dt><dd>Bolo de fubá</dd></div></dl><p class="preco">R$ 14</p></div></section>
 
 <section class="bebida" id="cappuccino" style="--n:10"><h2>cappuccino</h2><div class="palco" data-tipo="cappuccino"></div><div class="texto"><p class="frase">O leite entra junto e os dois giram na xícara.</p><dl><div><dt>Tamanho</dt><dd>180 ml</dd></div><div><dt>Vai bem com</dt><dd>Biscoito de canela</dd></div></dl><p class="preco">R$ 16</p></div></section>
+
+<div id="latte"><div><canvas id="folha" aria-hidden="true"></canvas><p class="frase">Um fio de leite, uma folha.</p></div></div>
 
 <section class="bebida" id="gelado" style="--n:6"><h2>gelado</h2><div class="palco" data-tipo="gelado"></div><div class="texto"><p class="frase">Coado mais forte, servido direto sobre o gelo.</p><dl><div><dt>Tamanho</dt><dd>300 ml</dd></div><div><dt>Vai bem com</dt><dd>Torta de limão</dd></div></dl><p class="preco">R$ 17</p></div></section>
 
@@ -108,6 +116,23 @@ function descida(y0,y1,pontos){
 function helice(R,H,voltas=2.25,n=150){
  return Array.from({length:n+1},(_,i)=>{const v=i/n,a=voltas*2*Math.PI*v-Math.PI/2,raio=R*(1-v**3);return{x:raio*Math.sin(a),y:v*H+raio*ACHATA*Math.cos(a),z:Math.cos(a),v}})
 }
+// latte art: cada gota empurra as anteriores (raio da xícara = 1) e um risco final puxa tudo para baixo
+const FOLHA={n:10,y:.38,sobe:1.02,r:.25},bicoEm=p=>p<.8?FOLHA.y-FOLHA.sobe*nivel(p,0,.8):FOLHA.y-FOLHA.sobe+1.45*suave(nivel(p,.8,.96))
+function folha(p){
+ const manchas=[],passo=nivel(p,0,.8)*FOLHA.n,risco=suave(nivel(p,.8,.96)),A=1.7,M=200
+ const pinga=(y,r,leite)=>{
+  if(r<=0)return
+  for(const m of manchas)for(const q of m.p){const dx=q[0],dy=(q[1]-y)*A,k=Math.sqrt(1+r*r/(dx*dx+dy*dy||1e-9));q[0]=dx*k;q[1]=y+dy*k/A}
+  manchas.push({leite,p:Array.from({length:M},(_,i)=>{const a=i/M*2*Math.PI;return[r*Math.cos(a),y+r*Math.sin(a)/A]})})
+ }
+ for(let i=0;i<passo;i++){
+  const f=clamp(passo-i),v=i/(FOLHA.n-1),y=FOLHA.y-FOLHA.sobe*v,r=FOLHA.r*(1-.5*v)
+  pinga(y,r*Math.sqrt(clamp(f/.6)),true)
+  if(i<FOLHA.n-1)pinga(y-.012,r*.8*Math.sqrt(clamp((f-.6)/.4)),false)
+ }
+ for(const m of manchas)for(const q of m.p)q[1]+=risco*.28*Math.exp(-Math.sqrt(q[0]*q[0]+.0006)/.16)*nivel(q[1],-1,-.35)
+ return manchas
+}
 // média dos vizinhos: tira a quina onde a volta vira queda
 function alisar(p,k=6){return p.map((o,i)=>{const m=Math.min(k,i,p.length-1-i);let x=0,y=0;for(let j=i-m;j<=i+m;j++){x+=p[j].x;y+=p[j].y}return{...o,x:x/(2*m+1),y:y/(2*m+1)}})}
 // um passo (1/60 s) das molas laterais, com puxão dos vizinhos
@@ -141,7 +166,10 @@ const FOTOS={
  // metades do grão presas pela ponta de baixo; chaleira presa pelo bico
  'grao-e':{w:562,h:820,x:272,y:816},
  'grao-d':{w:562,h:820,x:272,y:816},
- chaleira:{w:900,h:688,x:4,y:163}
+ chaleira:{w:900,h:688,x:4,y:163},
+ // vistas de cima: xícara pelo centro da crema, com o raio dela, e leiteira pelo bico
+ topo:{w:1100,h:951,x:452,y:477,r:391},
+ jarrinha:{w:560,h:817,x:281,y:806}
 }
 for(const [n,f] of Object.entries(FOTOS)){f.img=new Image();f.img.onload=f.img.onerror=()=>loucas.length&&montar();f.img.src=`img/${f.src??n}.webp`}
 const pronta=n=>FOTOS[n]?.img.naturalWidth?FOTOS[n]:null
@@ -329,10 +357,19 @@ function fita(p,lado){
  for(const [k,des,tras,frente] of [[1,0,[122,70,32],[176,110,60]],[.8,0,[176,130,84],[232,205,165]],[.42,-.22,[190,146,100],[255,248,234]]])
   for(let i=1;i<q.length&&!q[i].some;i++)if((q[i].z>=0?1:-1)===lado)pedaco(q[i-1],q[i],k,des,mistura(tras,frente,suave((q[i].z+1)/2)))
 }
+// gotas suspensas em volta das curvas; a rolagem as espalha
+function respingos(V,p,l){
+ const solta=suave(nivel(l,.35,1)),anda=reduce.matches?.4:nivel(ponta,V.t0,V.t0+h*.9);if(!p.length||!solta)return
+ for(let i=0;i<16;i++){
+  const o=p[Math.round((.1+.74*(i+acaso(i))/16)*(p.length-1))],lado=i%2?1:-1,r=larg*(.12+.3*acaso(i+30)**2)*solta,eixo=(p[0].x+V.S*.17)*(1-o.v)+V.cx*o.v
+  const x=eixo+lado*V.S*(.2+.07*acaso(i+60)+.07*anda)*(1-.45*o.v**2),y=o.y-V.S*(.1*acaso(i+9)-.05)-V.S*.1*anda*(.4+acaso(i+40))+(reduce.matches?0:Math.sin(relogio*1.4+i*2)*3)
+  if(i%3){bola(x,y,r,'#a9693a');bola(x-r*.08,y-r*.08,r*.8,LEITE)}else{bola(x,y,r,BEIRA);bola(x-r*.1,y,r*.72,CAFE);bola(x+r*.3,y-r*.3,r*.18,LUZ)}
+ }
+}
 function comLeite(V,T,l,cai){
  if(V.tipo!=='cappuccino')return cai()
  const p=l>0&&pronta('leiteira')?espiral(V,T,l):[]
- fita(p,-1);cai();fita(p,1);leiteira(V,T,l)
+ fita(p,-1);cai();fita(p,1);respingos(V,p,l);leiteira(V,T,l)
 }
 function leiteira(V,T,l){
  const corre=clamp((l-.02)*8),f=pronta('leiteira')
@@ -397,6 +434,33 @@ function louca(V,k){
  if(P){if(!V.vidro)sombraDaVolta(P,V);voltaDe(P,1)}
 }
 
+/* latte art, vista de cima */
+const quadroLatte=$('#latte'),telaF=$('#folha'),cf=telaF.getContext('2d'),leite=document.createElement('canvas'),cl=leite.getContext('2d');leite.width=leite.height=520
+let arte=0
+function latte(dt){
+ const b=quadroLatte.getBoundingClientRect();if(b.bottom<0||b.top>h)return
+ const alvo=reduce.matches?1:nivel(-b.top,-h*.35,b.height-h*1.08);arte=reduce.matches||Math.abs(alvo-arte)<.0005?alvo:arte+(alvo-arte)*(1-Math.exp(-dt/.14))
+ const lw=Math.round(w*W),lh=Math.round(telaF.clientHeight*W);if(telaF.width!==lw||telaF.height!==lh){telaF.width=lw;telaF.height=lh}
+ const H=lh/W,cel=estreita.matches,r=cel?Math.min(w*.52,H*.36):Math.min(H*.46,w*.28),chega=reduce.matches?1:suave(nivel(-b.top,-h*.9,h*.1)),x=cel?w*.5:w*.67,y=cel?H*.42:H*.5
+ cf.setTransform(W,0,0,W,0,0);cf.clearRect(0,0,w,H);cf.save();cf.translate(x,y);cf.scale(.82+.18*chega,.82+.18*chega);cf.rotate(-.5*(1-chega))
+ const f=pronta('topo')
+ {const g=cf.createRadialGradient(r*.06,r*.1,r*.8,r*.06,r*.1,r*1.4);g.addColorStop(0,'#04150c99');g.addColorStop(1,'#04150c00');cf.fillStyle=g;cf.beginPath();cf.arc(r*.06,r*.1,r*1.4,0,7);cf.fill()}
+ if(f){const e=r/f.r;cf.drawImage(f.img,-f.x*e,-f.y*e,f.w*e,f.h*e)}else for(const [k,cor] of [[1.1,'#1d5a41'],[1.05,'#e6efdf'],[1,'#a5622f']]){cf.fillStyle=cor;cf.beginPath();cf.arc(0,0,r*k,0,7);cf.fill()}
+ // o leite cobre a crema; as gotas de café furam o leite e deixam a crema aparecer
+ cl.setTransform(1,0,0,1,0,0);cl.globalCompositeOperation='source-over';cl.clearRect(0,0,520,520);cl.setTransform(260,0,0,260,260,260);cl.fillStyle='#f8efdf'
+ for(const m of folha(arte)){cl.globalCompositeOperation=m.leite?'source-over':'destination-out';cl.beginPath();for(const [a,b] of m.p)cl.lineTo(a+.012*Math.sin(b*8+1)+.006*Math.sin(b*21+a*9),b+.013*Math.sin(a*7+b*3+2)+.006*Math.sin(a*23+b*5));cl.fill()}
+ cl.globalCompositeOperation='source-atop';{const g=cl.createLinearGradient(-.6,-.6,.6,.7);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#ecd5b0');cl.fillStyle=g;cl.fillRect(-1,-1,2,2)
+  // microespuma
+  for(let i=0;i<420;i++){cl.fillStyle=i%3?'#b87d4430':'#ffffffb0';cl.beginPath();cl.arc(acaso(i)*1.6-.8,acaso(i+500)*2-1,.003+.006*acaso(i+900)**3,0,7);cl.fill()}}
+ cf.save();cf.beginPath();cf.arc(0,0,r*.985,0,7);cf.clip();cf.globalAlpha=.93;cf.shadowColor='#d8924a';cf.shadowBlur=r*.03*W;cf.drawImage(leite,-r,-r,r*2,r*2);cf.restore()
+ const j=pronta('jarrinha'),cai=clamp(arte*40)*(1-nivel(arte,.95,.965))
+ if(j&&!reduce.matches){
+  const e=r*1.05/j.h,py=r*bicoEm(arte),fora=r*2.6*(1-suave(nivel(-b.top,-h*.6,-h*.3))+suave(nivel(arte,.955,1)))
+  if(cai){cf.fillStyle='#5a261055';cf.beginPath();cf.arc(r*.02,py+r*.025,r*.05,0,7);cf.fill();cf.fillStyle='#fffaf0';cf.beginPath();cf.arc(0,py,r*.034*cai,0,7);cf.fill()}
+  cf.save();cf.translate(0,py-r*.02-fora);cf.shadowColor='#1a0a0466';cf.shadowBlur=r*.12*W;cf.shadowOffsetX=r*.05*W;cf.shadowOffsetY=r*.07*W;cf.drawImage(j.img,-j.x*e,-j.y*e,j.w*e,j.h*e);cf.restore()
+ }
+ cf.restore()
+}
 function quadro(agora){
  raf=0;const dt=clamp(agora-antes,0,50)/1000;antes=agora
  const parado=reduce.matches
@@ -417,6 +481,7 @@ function quadro(agora){
   if(V.grao&&V.grao.y>topo)grao(V)
  })
  gotas.forEach(g=>gota(g.x,g.y,g.r))
+ latte(dt)
  $('#final').classList.toggle('cheia',ponta>=loucas.at(-1).t1-2)
  if(!parado&&!document.hidden)pedir()
 }
